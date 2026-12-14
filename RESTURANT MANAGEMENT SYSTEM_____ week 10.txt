@@ -1,0 +1,83 @@
+RESTURANT MANAGEMENT SYSTEM_____
+
+
+
+menu = {
+    "Pizza": 200,
+    "Burger": 100,
+    "Pasta": 150,
+    "Coffee": 50,
+    "Momos": 80
+}
+
+order = {}
+
+def show_menu():
+    print("\n----- MENU -----")
+    for item, price in menu.items():
+        print(item, "Rs.", price)
+
+def take_order():
+    while True:
+        item = input("\nEnter item name (or 'done'): ")
+
+        if item.lower() == "done":
+            break
+
+        if item in menu:
+            quantity = int(input("Enter quantity: "))
+            order[item] = order.get(item, 0) + quantity
+            print("Item added!")
+        else:
+            print("Item not available.")
+
+def calculate_bill():
+    total = 0
+
+    print("\n----- BILL -----")
+
+    for item, quantity in order.items():
+        price = menu[item]
+        amount = price * quantity
+        total += amount
+        print(item, "x", quantity, "=", amount)
+
+
+    if total >= 500:
+        discount = total * 0.10
+    else:
+        discount = 0
+
+    final_amount = total - discount
+
+    print("----------------")
+    print("Total     :", total)
+    print("Discount  :", discount)
+    print("Final Bill:", final_amount)
+
+    return final_amount
+
+def receipt():
+    print("\n===== RECEIPT =====")
+    for item, quantity in order.items():
+        print(item, "x", quantity)
+    print("===================")
+    calculate_bill()
+    print("Thank you for visiting!")
+
+
+print("WELCOME TO OUR RESTAURANT")
+
+show_menu()
+take_order()
+
+if order:
+    receipt()
+else:
+    print("No order placed.")
+
+
+
+
+
+
